@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio de Mohamed Islem Ben Harb, étudiant en informatique de gestion à l'ESSECT."
+    />
+    <title>Mohamed Islem Ben Harb – Portfolio</title>
+
+    <style>
+      :root {
+        --bg: #05060a;
+        --surface: #ffffff0a;
+        --text: #eef3ff;
+        --muted: #8fa3c7;
+        --c1: #2f7bff;
+        --c2: #1d4ed8;
+        --c3: #60a5fa;
+        --border: #ffffff1c;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 75px;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, Arial, sans-serif;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .wrap {
+        max-width: 1020px;
+        margin: auto;
+        padding: 0 20px;
+      }
+
+      /* Background animations */
+      .blob {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: 0.3;
+        z-index: -1;
+        animation: float 12s ease-in-out infinite;
+      }
+
+      .b1 {
+        width: 420px;
+        height: 420px;
+        background: var(--c1);
+        top: -100px;
+        left: -100px;
+      }
+
+      .b2 {
+        width: 380px;
+        height: 380px;
+        background: var(--c2);
+        top: 30%;
+        right: -120px;
+      }
+
+      .b3 {
+        width: 340px;
+        height: 340px;
+        background: var(--c3);
+        bottom: -100px;
+        left: 25%;
+      }
+
+      @keyframes float {
+        50% {
+          transform: translate(40px, -40px) scale(1.1);
+        }
+      }
+
+      /* Navigation */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(14px);
+        background: #080b14e8;
+        border-bottom: 1px solid var(--border);
+      }
+
+      nav .wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 65px;
+        gap: 15px;
+      }
+
+      .logo {
+        font-size: 1.2rem;
+        font-weight: 900;
+        color: var(--c3);
+      }
+
+      nav ul {
+        display: flex;
+        gap: 20px;
+        list-style: none;
+        padding: 0;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      nav ul a:hover {
+        color: var(--c3);
+      }
+
+      /* Hero */
+      .hero {
+        padding: 75px 0 40px;
+      }
+
+      .hero .main {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 6px 16px;
+        border-radius: 99px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        background: linear-gradient(90deg, var(--c1), var(--c3));
+        color: white;
+      }
+
+      h1 {
+        font-size: clamp(2.1rem, 5.5vw, 3.5rem);
+        line-height: 1.12;
+        margin: 16px 0;
+        font-weight: 900;
+      }
+
+      h1 span {
+        background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .lead {
+        color: var(--muted);
+        font-size: 1.05rem;
+        max-width: 520px;
+      }
+
+      .btns {
+        display: flex;
+        gap: 12px;
+        margin-top: 26px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-weight: 700;
+        border: 2px solid var(--c2);
+        transition: 0.2s;
+      }
+
+      .btn.primary {
+        background: linear-gradient(90deg, var(--c1), var(--c2));
+        color: white;
+        border-color: transparent;
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+      }
+
+      /* Profile photo */
+      .photo {
+        text-align: center;
+        justify-self: center;
+      }
+
+      .avatar {
+        width: 280px;
+        height: 340px;
+        border-radius: 18px;
+        padding: 6px;
+        background: linear-gradient(135deg, var(--c1), var(--c3), var(--c2));
+        box-shadow: 0 20px 60px -15px var(--c2);
+        margin: auto;
+      }
+
+      .avatar .inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 13px;
+        overflow: hidden;
+        background: #101827;
+      }
+
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
+
+      .hint {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-top: 14px;
+      }
+
+      /* Statistics */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 40px;
+      }
+
+      .stat {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+        text-align: center;
+      }
+
+      .stat b {
+        display: block;
+        font-size: 1.7rem;
+        color: var(--c3);
+      }
+
+      .stat span {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      /* Sections */
+      section {
+        padding: 60px 0;
+      }
+
+      h2 {
+        font-size: 2rem;
+        font-weight: 900;
+        margin-bottom: 8px;
+      }
+
+      h2::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 5px;
+        border-radius: 5px;
+        background: linear-gradient(90deg, var(--c1), var(--c3));
+        margin-top: 8px;
+      }
+
+      .sub {
+        color: var(--muted);
+        margin: 14px 0 30px;
+        max-width: 650px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+        transition: 0.25s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 4px;
+        width: 100%;
+        background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 0 1px var(--c1), 0 20px 50px -20px var(--c1);
+      }
+
+      .card h3 {
+        margin: 8px 0;
+        font-size: 1.1rem;
+      }
+
+      .card p {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .ico {
+        font-size: 1.8rem;
+      }
+
+      /* Skills */
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+
+      .bar {
+        margin-bottom: 18px;
+      }
+
+      .bar div:first-child {
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+
+      .track {
+        height: 10px;
+        background: var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .fill {
+        height: 100%;
+        border-radius: 10px;
+        background: linear-gradient(90deg, var(--c1), var(--c3));
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .chip {
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 99px;
+        background: #2f7bff25;
+        color: var(--c3);
+      }
+
+      /* Timeline */
+      .tl {
+        border-left: 3px solid var(--c1);
+        padding-left: 18px;
+        margin-bottom: 22px;
+      }
+
+      .tl b {
+        display: block;
+      }
+
+      .tl span {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      /* Contact */
+      .contact a.card {
+        display: block;
+        text-align: center;
+      }
+
+      footer {
+        text-align: center;
+        padding: 30px 20px;
+        color: var(--muted);
+        font-size: 0.85rem;
+        border-top: 1px solid var(--border);
+      }
+
+      /* Responsive */
+      @media (max-width: 760px) {
+        .hero .main,
+        .two {
+          grid-template-columns: 1fr;
+        }
+
+        .hero .main {
+          text-align: center;
+        }
+
+        .lead {
+          margin: auto;
+        }
+
+        .btns {
+          justify-content: center;
+        }
+
+        .photo {
+          grid-row: 1;
+        }
+
+        .avatar {
+          width: 220px;
+          height: 280px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        nav .wrap {
+          flex-direction: column;
+          padding: 12px 10px;
+        }
+
+        nav ul {
+          gap: 12px;
+          font-size: 0.78rem;
+        }
+
+        .stats {
+          grid-template-columns: 1fr;
+        }
+
+        h2 {
+          font-size: 1.7rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+
+    <!-- Navigation -->
+    <nav>
+      <div class="wrap">
+        <a class="logo" href="#accueil">Mohamed Islem Ben Harb</a>
+
+        <ul>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#parcours">Parcours</a></li>
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Accueil -->
+    <header class="hero" id="accueil">
+      <div class="wrap main">
+        <div>
+          <h1>
+            Passionné par l’informatique,
+            <span>motivé par l’innovation.</span>
+          </h1>
+
+          <p class="lead">
+            <b
+              >Je suis un étudiant en 2ème année de Licence en Informatique de
+              Gestion à l'ESSECT ,je suis une personne curieuse, sérieuse et
+              motivée par les nouvelles technologies. J’aime apprendre, relever
+              des défis et transformer mes idées en solutions numériques simples
+              et utiles.</b
+            >
+          </p>
+
+          <div class="btns">
+            <a class="btn primary" href="#contact">Me contacter</a>
+            <a class="btn" href="#projets">Mes projets</a>
+          </div>
+        </div>
+
+        <!-- PHOTO DE PROFIL -->
+        <div class="photo">
+          <div class="avatar">
+            <div class="inner">
+              <img src="Portrait professionnel sur fond bleu.png" />
+              alt="Photo de Mohamed Islem Ben Harb" width="150" height="120"
+              onerror="this.style.display='none';
+              this.parentElement.style.background='#101827';"
+              class="profile-img" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    <!-- À propos -->
+    <section id="apropos">
+      <div class="wrap">
+        <h2>À propos</h2>
+
+        <p class="sub">
+          Je suis étudiant en informatique de gestion et je construis mes bases
+          du web pas à pas : pages interactives, formulaires, bases de données
+          Oracle et programmation orientée objet. Ce que j'aime, c'est
+          comprendre comment les choses fonctionnent, puis les rendre simples à
+          utiliser.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <div class="ico">🎓</div>
+            <h3>Ma démarche</h3>
+            <p>
+              Apprendre par la pratique, à travers des TP et des mini-projets.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="ico">🎯</div>
+            <h3>Ce que je cherche</h3>
+            <p>
+              Un stage en développement web pour progresser sur des projets
+              réels.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="ico">💡</div>
+            <h3>Ce que j'apporte</h3>
+            <p>Motivation, sérieux, esprit d'équipe et envie d'apprendre.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compétences -->
+    <section id="competences">
+      <div class="wrap two">
+        <div>
+          <h2>Compétences</h2>
+          <p class="sub">Mes compétences informatiques.</p>
+
+          <div class="bar">
+            <div><span>HTML / CSS</span></div>
+            <div class="track"><div class="fill" style="width: 85%"></div></div>
+          </div>
+
+          <div class="bar">
+            <div><span>JavaScript</span></div>
+            <div class="track"><div class="fill" style="width: 70%"></div></div>
+          </div>
+
+          <div class="bar">
+            <div><span>SQL (Oracle)</span></div>
+            <div class="track"><div class="fill" style="width: 80%"></div></div>
+          </div>
+
+          <div class="bar">
+            <div><span>Programmation orientée objet</span></div>
+            <div class="track"><div class="fill" style="width: 65%"></div></div>
+          </div>
+        </div>
+
+        <div>
+          <h2>Outils &amp; notions</h2>
+          <p class="sub">Ce que j'utilise ou étudie.</p>
+
+          <div class="chips">
+            <span class="chip">Git &amp; GitHub</span>
+            <span class="chip">VS Code</span>
+            <span class="chip">Responsive design</span>
+            <span class="chip">Théorie des graphes</span>
+            <span class="chip">Marketing digital</span>
+            <span class="chip">Protection des données</span>
+            <span class="chip">Gestion de projet</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parcours -->
+    <section id="parcours">
+      <div class="wrap">
+        <h2>Parcours</h2>
+        <p class="sub">Là où j'en suis aujourd'hui.</p>
+
+        <div class="tl">
+          <b>Licence en Informatique de Gestion · ESSECT</b>
+          <span>2ème année, en cours</span>
+        </div>
+
+        <div class="tl">
+          <b>Stage en développement web</b>
+          <span>1 à 2 mois, cet été · recherché</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projets -->
+    <section id="projets">
+      <div class="wrap">
+        <h2>Projets</h2>
+        <p class="sub">Une sélection de mes réalisations académiques.</p>
+
+        <div class="grid">
+          <div class="card">
+            <div class="ico">🧮</div>
+            <h3>Calculateur de cotisation</h3>
+            <p>
+              Une page où l'on choisit son niveau d'études et ses ateliers, puis
+              obtient le montant à payer en DT.
+            </p>
+            <div class="chips">
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+              <span class="chip">JavaScript</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="ico">📋</div>
+            <h3>Gestion de cours</h3>
+            <p>
+              Un formulaire qui ajoute cours et enseignants dans un tableau,
+              sans recharger la page.
+            </p>
+            <div class="chips">
+              <span class="chip">HTML</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">DOM</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="ico">✍️</div>
+            <h3>Formulaire interactif</h3>
+            <p>
+              Saisie, affichage et annulation gérés par des boutons qui
+              réagissent en direct.
+            </p>
+            <div class="chips">
+              <span class="chip">JavaScript</span>
+              <span class="chip">Événements</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="ico">🗄️</div>
+            <h3>Interrogation de bases de données</h3>
+            <p>
+              Requêtes Oracle pour croiser employés, départements et grades de
+              salaire.
+            </p>
+            <div class="chips">
+              <span class="chip">Oracle</span>
+              <span class="chip">SQL</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="ico">🧩</div>
+            <h3>Modélisation objet</h3>
+            <p>
+              Classes Étudiant et Projet reliées entre elles, avec un programme
+              principal pour les tester.
+            </p>
+            <div class="chips">
+              <span class="chip">POO</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="ico">🔐</div>
+            <h3>Protection des données</h3>
+            <p>
+              Notice claire destinée aux personnes concernées, selon la loi
+              2004-63.
+            </p>
+            <div class="chips">
+              <span class="chip">Éthique</span>
+              <span class="chip">Rédaction</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="wrap contact">
+        <h2>Travaillons ensemble</h2>
+
+        <p class="sub">
+          Vous avez un stage à proposer ? Écrivez-moi, je réponds avec plaisir.
+        </p>
+
+        <div class="grid">
+          <a class="card" href="mailto:votre.email@exemple.com">
+            <div class="ico">✉️</div>
+            <h3>Email</h3>
+            <p>mbenharb79@gmail.com</p>
+          </a>
+
+          <a
+            class="card"
+            href="https://www.linkedin.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="ico">💼</div>
+            <h3>LinkedIn</h3>
+            <p>Mohamed Islem Ben Harb</p>
+          </a>
+
+          <a
+            class="card"
+            href="https://github.com/mbenharb"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="ico">💻</div>
+            <h3>GitHub</h3>
+            <p>Mon code</p>
+          </a>
+        </div>
+      </div>
+    </section>
+    <footer>© 2026 Mohamed Islem Ben Harb · Étudiant à l'ESSECT</footer>
+  </body>
+</html>
